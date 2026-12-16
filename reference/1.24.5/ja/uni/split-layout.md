@@ -1,0 +1,115 @@
+# SplitLayout 分割レイアウト
+
+メインコンテンツと任意のサイド領域。レイアウト自身の幅がブレークポイントに達すると横に並びます。
+
+Package: minerva-design@1.24.5
+
+Renderer: uni
+
+Locale: ja
+
+## Provenance
+
+```json
+{
+  "schemaVersion": "2.0.0",
+  "packageVersion": "1.24.5",
+  "sourceCommit": "893563542eb2a3a408357ae14b2817a61ce650cc",
+  "sourceDigest": "sha256:e1ffa3f9510af2dcafff2db644fa3c4d940923726c8dd194182a3b32371f14ab",
+  "referenceSourceDigest": "sha256:1c3c344b44edfdf5742af22b4aef6178c4b3f4b196032bfe13657386dbb63c28"
+}
+```
+
+Type references resolve through the [type graph](/minerva-design/reference/1.24.5/types.json) or getType() from minerva-design/contracts.
+
+## Documentation
+
+## SplitLayout
+
+Support: beta
+
+Main/aside slots, validated asideWidth, md/lg actual-container collapse breakpoint, core gap and no empty aside column. Native views replace DOM refs; React SplitLayout has no drag-resize/persistence API. Component tests, H5 tests in happy-dom and the official uni-app WeChat SDK compilation fixture pass. Physical-device E2E and other native targets are not verified.
+
+### Import
+
+```json
+{
+  "specifier": "minerva-design/uni",
+  "exports": [
+    "SplitLayout"
+  ],
+  "kind": "named"
+}
+```
+
+### props
+
+```json
+[
+  {
+    "name": "asideWidth",
+    "typeText": "number | undefined",
+    "required": false
+  },
+  {
+    "name": "sidebarWidth",
+    "typeText": "number | undefined",
+    "required": false
+  },
+  {
+    "name": "collapseBelow",
+    "typeText": "\"md\" | \"lg\" | undefined",
+    "required": false
+  },
+  {
+    "name": "gap",
+    "typeText": "string | number | undefined",
+    "required": false
+  },
+  {
+    "name": "reverse",
+    "typeText": "boolean | undefined",
+    "required": false
+  }
+]
+```
+
+### slots
+
+```json
+[
+  {
+    "name": "default",
+    "typeText": "{}"
+  },
+  {
+    "name": "aside",
+    "typeText": "{}"
+  },
+  {
+    "name": "sidebar",
+    "typeText": "{}"
+  }
+]
+```
+
+## CSS variables
+
+```json
+{
+  "css:SplitLayout": {
+    "kind": "cssVars",
+    "source": "react/src/components/SplitLayout",
+    "vars": [
+      {
+        "name": "--split-layout-align-items",
+        "description": "Vertical alignment of the main and aside columns (default: start)"
+      }
+    ]
+  }
+}
+```
+
+## Installation and initialization
+
+See [installation](./setup.md). Styles and root providers belong in the application entry. Renderer support and host testing do not imply native-device certification.
