@@ -52,13 +52,13 @@ it("lifecycle drawer toggles modality while open and releases isolation when end
   getByRole("button", "Toggle drawer modality").click();
   await flush();
   expect(outside.closest("[inert]")).not.toBeNull();
-  expect(document.body.style.overflow).toBe("hidden");
+  expect(document.documentElement.style.overflow).toBe("hidden");
 
   getByRole("button", "End drawer lifecycle").click();
   await flush();
   expect(queryByRole("dialog")).toBeNull();
   expect(outside.closest("[inert]")).toBeNull();
-  expect(document.body.style.overflow).not.toBe("hidden");
+  expect(document.documentElement.style.overflow).not.toBe("hidden");
   w.unmount();
 });
 
@@ -87,6 +87,6 @@ it("controlled lifecycle popover stays open on outside focus and releases its mo
   await flush();
   expect(document.querySelector("#resizing-panel")).toBeNull();
   expect(outside.closest("[inert]")).toBeNull();
-  expect(document.body.style.overflow).not.toBe("hidden");
+  expect(document.documentElement.style.overflow).not.toBe("hidden");
   w.unmount();
 });

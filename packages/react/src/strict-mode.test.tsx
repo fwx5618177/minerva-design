@@ -99,7 +99,7 @@ describe("StrictMode", () => {
         "portal content left in body",
       ).toEqual([]);
       expect(leftover(), "window / document listeners left").toEqual([]);
-      expect(document.body.style.overflow).toBe("");
+      expect(document.documentElement.style.overflow).toBe("");
       expect(logged).toEqual([]);
     },
   );
@@ -110,7 +110,7 @@ describe("StrictMode overlays: open / close", () => {
 
   async function expectClosedCleanly(trigger: HTMLElement) {
     await waitFor(() => expect(trigger).toHaveFocus());
-    expect(document.body.style.overflow).toBe("");
+    expect(document.documentElement.style.overflow).toBe("");
     expect(
       document.querySelectorAll(
         "[aria-hidden='true'][data-minerva-hidden], [inert]",

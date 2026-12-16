@@ -36,6 +36,16 @@ function applyLock(target: HTMLElement): () => void {
   const isPage = target === doc.body;
   const gap = getScrollbarGap(target);
 
+  // A new scroll container on body would re-anchor sticky descendants
+  // away from the viewport. Only lock body itself when it can scroll.
+  const style = doc.defaultView?.getComputedStyle(target);
+  const lockTarget =
+    !isPage ||
+    doc.scrollingElement === target ||
+    [style?.overflow, style?.overflowX, style?.overflowY].some(
+      (value) => value === "auto" || value === "scroll",
+    );
+
   const saved = {
     overflow: target.style.overflow,
     paddingRight: target.style.paddingRight,
@@ -44,19 +54,17 @@ function applyLock(target: HTMLElement): () => void {
   };
 
   if (gap > 0) {
-    const computed = doc.defaultView?.getComputedStyle(target).paddingRight;
-    const current = Number.parseFloat(computed ?? "") || 0;
+    const current = Number.parseFloat(style?.paddingRight ?? "") || 0;
     target.style.paddingRight = `${current + gap}px`;
   }
-  target.style.overflow = "hidden";
+  if (lockTarget) target.style.overflow = "hidden";
   if (isPage) {
-    // iOS Safari only stops page scrolling when <html> is locked too.
     html.style.overflow = "hidden";
     html.style.setProperty(SCROLLBAR_GAP_VAR, `${gap}px`);
   }
 
   return () => {
-    target.style.overflow = saved.overflow;
+    if (lockTarget) target.style.overflow = saved.overflow;
     target.style.paddingRight = saved.paddingRight;
     if (isPage) {
       html.style.overflow = saved.htmlOverflow;

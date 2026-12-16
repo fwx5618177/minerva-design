@@ -373,7 +373,7 @@ describe("<minerva-command-dialog>", () => {
       "aria-hidden",
       "true",
     );
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     expect(getLayerStack().at(-1)?.element).toBe(panel(el));
     await wait(5);
     $(el, "[part=overlay]").dispatchEvent(

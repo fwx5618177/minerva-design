@@ -108,9 +108,11 @@ it("H5 file input delivers real File objects and clears after selection", () => 
 });
 it("H5 modal drawer locks scrolling and restores after close", async () => {
   const w = render(<Drawer defaultOpen title="Details" />);
-  await waitFor(() => expect(document.body.style.overflow).toBe("hidden"));
+  await waitFor(() =>
+    expect(document.documentElement.style.overflow).toBe("hidden"),
+  );
   w.unmount();
-  expect(document.body.style.overflow).not.toBe("hidden");
+  expect(document.documentElement.style.overflow).not.toBe("hidden");
 });
 it("H5 command shortcut opens the palette with shared shortcut matching", () => {
   render(
@@ -143,7 +145,9 @@ it.each([undefined, false, true])(
         screen.getByRole("button", { name: "Inside popover" }),
       ).toHaveFocus(),
     );
-    expect(document.body.style.overflow === "hidden").toBe(modal === true);
+    expect(document.documentElement.style.overflow === "hidden").toBe(
+      modal === true,
+    );
     const outside = screen.getByRole("button", {
       name: "Outside popover",
       hidden: true,

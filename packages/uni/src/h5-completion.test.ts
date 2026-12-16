@@ -16,11 +16,11 @@ it("H5 modal isolates its background and restores scrolling", async () => {
   });
   await nextTick();
   await nextTick();
-  expect(document.body.style.overflow).toBe("hidden");
+  expect(document.documentElement.style.overflow).toBe("hidden");
   expect(outside.hasAttribute("inert")).toBe(true);
   w.unmount();
   expect(outside.hasAttribute("inert")).toBe(false);
-  expect(document.body.style.overflow).not.toBe("hidden");
+  expect(document.documentElement.style.overflow).not.toBe("hidden");
   outside.remove();
 });
 it("H5 preview renders in sandbox with CSP", () => {
@@ -101,7 +101,7 @@ it.each(["drawer", "popover"])(
       await w.setProps({ modal: true });
       await nextTick();
       expect(outside.hasAttribute("inert")).toBe(true);
-      expect(document.body.style.overflow).toBe("hidden");
+      expect(document.documentElement.style.overflow).toBe("hidden");
       const panel = w.find('[role="dialog"]').element as HTMLElement;
       panel.querySelector("button")!.focus();
       outside.focus();
@@ -109,7 +109,7 @@ it.each(["drawer", "popover"])(
       await w.setProps({ modal: false });
       await nextTick();
       expect(outside.hasAttribute("inert")).toBe(false);
-      expect(document.body.style.overflow).not.toBe("hidden");
+      expect(document.documentElement.style.overflow).not.toBe("hidden");
       outside.focus();
       expect(document.activeElement).toBe(outside);
     } finally {

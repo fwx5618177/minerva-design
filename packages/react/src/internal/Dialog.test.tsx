@@ -93,7 +93,7 @@ describe("Dialog foundation", () => {
     expect(main.closest('[aria-hidden="true"]')).not.toBeNull();
     expect(dialog.closest("[aria-hidden]")).toBeNull();
     expect(isScrollLocked()).toBe(true);
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     expect(document.body.style.pointerEvents).toBe("none");
     expect(dialog.style.pointerEvents).toBe("auto");
 
@@ -101,7 +101,7 @@ describe("Dialog foundation", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(main.closest("[aria-hidden]")).toBeNull();
     expect(isScrollLocked()).toBe(false);
-    expect(document.body.style.overflow).toBe("");
+    expect(document.documentElement.style.overflow).toBe("");
     expect(document.body.style.pointerEvents).toBe("");
     expect(getLayerStack()).toHaveLength(0);
     expect(getFocusScopeCount()).toBe(0);

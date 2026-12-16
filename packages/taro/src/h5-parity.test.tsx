@@ -18,7 +18,7 @@ import * as M from "./index";
 afterEach(() => {
   vi.restoreAllMocks();
   vi.useRealTimers();
-  document.body.style.overflow = "";
+  document.documentElement.style.overflow = "";
 });
 
 function countMeasurements() {
@@ -78,11 +78,11 @@ it("triggered Drawer locks scrolling, closes on Escape and returns focus to its 
   fireEvent.click(trigger);
   const drawer = screen.getByRole("dialog", { name: "Locked drawer" });
   await act(async () => {});
-  expect(document.body.style.overflow).toBe("hidden");
+  expect(document.documentElement.style.overflow).toBe("hidden");
   fireEvent.keyDown(document.activeElement ?? drawer, { key: "Escape" });
   await act(async () => {});
   expect(screen.queryByRole("dialog", { name: "Locked drawer" })).toBeNull();
-  expect(document.body.style.overflow).not.toBe("hidden");
+  expect(document.documentElement.style.overflow).not.toBe("hidden");
   await waitFor(() => expect(trigger).toHaveFocus());
 });
 

@@ -34,6 +34,20 @@ const mockGap = (gap: number) => {
 };
 
 describe("lockScroll", () => {
+  it("locks the viewport without making the body a scroll container for sticky children", () => {
+    mockGap(0);
+    document.body.style.overflow = "visible";
+    const unlock = lockScroll();
+    try {
+      expect(html.style.overflow).toBe("hidden");
+      expect(document.body.style.overflow).toBe("visible");
+    } finally {
+      unlock();
+    }
+    expect(html.style.overflow).toBe("");
+    expect(document.body.style.overflow).toBe("visible");
+  });
+
   it("locks the page, compensates the scrollbar and restores styles", () => {
     mockGap(15);
     document.body.style.overflow = "scroll";
@@ -64,7 +78,8 @@ describe("lockScroll", () => {
 
     unlockA();
     unlockA();
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(html.style.overflow).toBe("hidden");
+    expect(document.body.style.overflow).toBe("");
     unlockB();
     expect(document.body.style.overflow).toBe("");
     expect(html.style.overflow).toBe("");

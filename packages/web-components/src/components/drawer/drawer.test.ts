@@ -191,12 +191,12 @@ describe("<minerva-drawer>", () => {
       "aria-hidden",
       "true",
     );
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     expect(getLayerStack().at(-1)?.disableOutsidePointerEvents).toBe(true);
     el.hide();
     await settle();
     await wait(5);
-    expect(document.body.style.overflow).not.toBe("hidden");
+    expect(document.documentElement.style.overflow).not.toBe("hidden");
     expect(getLayerStack()).toHaveLength(0);
   });
 

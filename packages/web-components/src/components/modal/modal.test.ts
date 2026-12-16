@@ -130,7 +130,7 @@ describe("<minerva-modal>", () => {
       "aria-hidden",
       "true",
     );
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     const stack = getLayerStack();
     expect(stack.at(-1)?.element).toBe(panel(el));
     expect(stack.at(-1)?.disableOutsidePointerEvents).toBe(true);
@@ -140,7 +140,7 @@ describe("<minerva-modal>", () => {
     expect(document.getElementById("before")).not.toHaveAttribute(
       "aria-hidden",
     );
-    expect(document.body.style.overflow).not.toBe("hidden");
+    expect(document.documentElement.style.overflow).not.toBe("hidden");
     expect(getLayerStack()).toHaveLength(0);
   });
 

@@ -175,11 +175,11 @@ describe("reconnection keeps open overlays working", () => {
       open: boolean;
     };
     await settle();
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     second.append(modal); // disconnect + connect
     await settle();
     expect(modal.open).toBe(true);
-    expect(document.body.style.overflow).toBe("hidden");
+    expect(document.documentElement.style.overflow).toBe("hidden");
     document.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
@@ -187,7 +187,7 @@ describe("reconnection keeps open overlays working", () => {
     expect(modal.open).toBe(false);
     await pause(300);
     await settle();
-    expect(document.body.style.overflow).toBe("");
+    expect(document.documentElement.style.overflow).toBe("");
   });
 
   it("a moved virtual list keeps observing its container", async () => {
