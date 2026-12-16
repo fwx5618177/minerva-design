@@ -14,9 +14,9 @@ Locale: ja
 {
   "schemaVersion": "2.0.0",
   "packageVersion": "1.24.4",
-  "sourceCommit": "580bc03aa319a78f6f653ee0f9610fe236a93d38",
-  "sourceDigest": "sha256:b9a39dcfe8b09a5d0967efee074963c408a37abb72fbe1d4c7a1eda21075df1d",
-  "referenceSourceDigest": "sha256:25c00e4ed9c1ea1a2744aa521b6deba862ac402384cb19f4e7d069b72a5172c6"
+  "sourceCommit": "c5dd4321cd0e3a181af7adbc6bbfd0e47cc71ec9",
+  "sourceDigest": "sha256:e1ffa3f9510af2dcafff2db644fa3c4d940923726c8dd194182a3b32371f14ab",
+  "referenceSourceDigest": "sha256:ef800b160986188ad6dbb7d959d26bbaee9cd038499104cf98b5b57e50c0229b"
 }
 ```
 
