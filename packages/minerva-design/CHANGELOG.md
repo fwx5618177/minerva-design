@@ -1,5 +1,12 @@
 # minerva-design
 
+## 1.24.6
+
+### Patch Changes
+
+- 37ec393: Keep React Modal content and backdrop transparent through dismissal, including rapid open and close actions. Retain the last exit frame for Drawer and Popover until removal.
+- 37ec393: Respect React 18 ref detachment while preserving callback cleanup in React 19. Keep React AvatarGroup items compact on narrow screens and reduce overlap for small avatars.
+
 ## 1.24.5
 
 ### Patch Changes
