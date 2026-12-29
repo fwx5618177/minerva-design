@@ -1,0 +1,35 @@
+# TabBar タブバー
+
+ネイティブの操作と共通デザイントークンを使うタブバー。
+
+Package: minerva-design@1.24.6
+
+Renderer: react
+
+Locale: ja
+
+## Provenance
+
+```json
+{
+  "schemaVersion": "2.0.0",
+  "packageVersion": "1.24.6",
+  "sourceCommit": "5b345623fcc3b80eb6ad11a771fa74340f5ada98",
+  "sourceDigest": "sha256:7c8ae213428c636ea908835493072e3ed7f621b3dd48a93daa9ab3e53112d584",
+  "referenceSourceDigest": "sha256:64e4024affe1895ebf7c70710d0d398bcceb11d061453ae722d6c9f8f849b88e"
+}
+```
+
+Type references resolve through the [type graph](/minerva-design/reference/1.24.6/types.json) or getType() from minerva-design/contracts.
+
+## Documentation
+
+## TabBar
+
+Support: n/a
+
+Mobile component of minerva-design/native (React Native); on the web use the responsive web components.
+
+## Installation and initialization
+
+See [installation](./setup.md). Styles and root providers belong in the application entry. Renderer support and host testing do not imply native-device certification.

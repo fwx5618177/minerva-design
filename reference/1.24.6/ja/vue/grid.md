@@ -1,0 +1,86 @@
+# Grid グリッド
+
+ネイティブの操作と共通デザイントークンを使うグリッド。
+
+Package: minerva-design@1.24.6
+
+Renderer: vue
+
+Locale: ja
+
+## Provenance
+
+```json
+{
+  "schemaVersion": "2.0.0",
+  "packageVersion": "1.24.6",
+  "sourceCommit": "5b345623fcc3b80eb6ad11a771fa74340f5ada98",
+  "sourceDigest": "sha256:7c8ae213428c636ea908835493072e3ed7f621b3dd48a93daa9ab3e53112d584",
+  "referenceSourceDigest": "sha256:64e4024affe1895ebf7c70710d0d398bcceb11d061453ae722d6c9f8f849b88e"
+}
+```
+
+Type references resolve through the [type graph](/minerva-design/reference/1.24.6/types.json) or getType() from minerva-design/contracts.
+
+## Documentation
+
+## Grid
+
+Support: n/a
+
+React Native-specific extension, outside the shared web component API; use minerva-design/native for this component.
+
+## GridItem
+
+Support: beta
+
+### Import
+
+```json
+{
+  "specifier": "minerva-design/vue",
+  "exports": [
+    "GridItem"
+  ],
+  "kind": "named"
+}
+```
+
+### props
+
+```json
+[
+  {
+    "name": "fullWidth",
+    "type": "boolean",
+    "default": "false",
+    "required": false,
+    "description": "Spans the full row of the surrounding grid",
+    "typeText": "boolean"
+  },
+  {
+    "name": "asChild",
+    "type": "boolean",
+    "default": "false",
+    "required": false,
+    "description": "Merges the item attributes and classes into its single child instead of\nrendering a wrapper div",
+    "typeText": "boolean"
+  }
+]
+```
+
+### slots
+
+```json
+[
+  {
+    "name": "default",
+    "type": "any",
+    "typeText": "any"
+  }
+]
+```
+
+## Installation and initialization
+
+See [installation](./setup.md). Styles and root providers belong in the application entry. Renderer support and host testing do not imply native-device certification.
