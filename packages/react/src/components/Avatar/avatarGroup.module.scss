@@ -18,9 +18,10 @@
   }
 
   .avatarGroupItem {
-    margin-inline-start: calc(-1 * var(--avatar-group-overlap, 1.5rem));
+    flex: 0 0 auto;
+    display: inline-flex;
+    margin-inline-start: calc(-1 * var(--avatar-group-overlap, 0.625rem));
     transition: transform 0.3s ease;
-    cursor: pointer;
 
     &:hover {
       transform: scale(1.1);
@@ -57,15 +58,6 @@
     transform: translateY(-50%);
     z-index: 1;
     pointer-events: none;
-  }
-}
-
-// 响应式支持
-@media (max-width: 576px) {
-  .avatarGroupItem {
-    margin-inline-start: 0;
-    margin-bottom: 1rem;
-    width: 100%; // 确保在移动端时宽度不会消失
   }
 }
 

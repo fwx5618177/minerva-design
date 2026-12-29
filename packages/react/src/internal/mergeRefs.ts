@@ -1,4 +1,4 @@
-import { useMemo, type Ref, type RefCallback } from "react";
+import { useMemo, version, type Ref, type RefCallback } from "react";
 
 /** Assign `node` to a callback or object ref. Returns the callback's cleanup. */
 const assignRef = <T>(ref: Ref<T> | undefined, node: T | null) => {
@@ -13,8 +13,16 @@ const assignRef = <T>(ref: Ref<T> | undefined, node: T | null) => {
 export function mergeRefs<T>(
   ...refs: Array<Ref<T> | undefined>
 ): RefCallback<T> {
+  // React 18 detaches by calling the ref with null. Returning a cleanup
+  // function there emits a warning and does not register that cleanup.
+  if (Number.parseInt(version, 10) < 19) {
+    return (node) => {
+      refs.forEach((ref) => assignRef(ref, node));
+    };
+  }
   return (node) => {
     const cleanups = refs.map((ref) => assignRef(ref, node));
+    if (node === null) return;
     return () => {
       refs.forEach((ref, i) => {
         const cleanup = cleanups[i];

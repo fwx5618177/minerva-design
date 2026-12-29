@@ -17,16 +17,26 @@
 
 $gutter: var(--modal-padding, clamp(1rem, 3vw, 1.5rem));
 
+.overlay,
+.content {
+  &[data-state="closed"] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity var(--transition-fast);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
 .overlay {
   position: fixed;
   inset: 0;
   background-color: var(--overlay-color);
   z-index: var(--z-overlay);
-  animation: modal-fade-in var(--transition-base);
-
-  &[data-state="closed"] {
-    animation: modal-fade-out var(--transition-base);
-  }
 }
 
 .content {
@@ -46,14 +56,9 @@ $gutter: var(--modal-padding, clamp(1rem, 3vw, 1.5rem));
   flex-direction: column;
   // Clips long bodies so the radius applies and the body's overflow-y takes over.
   overflow: hidden;
-  animation: modal-zoom-in var(--transition-base);
 
   &:focus {
     outline: none;
-  }
-
-  &[data-state="closed"] {
-    animation: modal-zoom-out var(--transition-base);
   }
 }
 
@@ -95,11 +100,6 @@ $gutter: var(--modal-padding, clamp(1rem, 3vw, 1.5rem));
     max-height: min(calc(100dvh - 1rem), var(--modal-max-height, 42rem));
     border-radius: var(--modal-radius, var(--radius-xl) var(--radius-xl) var(--radius-lg) var(--radius-lg));
     transform: translateX(-50%);
-    animation: modal-slide-up var(--transition-base);
-
-    &[data-state="closed"] {
-      animation: modal-slide-down var(--transition-base);
-    }
   }
 
   .small,
@@ -224,68 +224,4 @@ $gutter: var(--modal-padding, clamp(1rem, 3vw, 1.5rem));
   clip: rect(0 0 0 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlay,
-  .content {
-    animation: none !important;
-  }
-}
-
-@keyframes modal-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes modal-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes modal-zoom-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-@keyframes modal-zoom-out {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.95);
-  }
-}
-@keyframes modal-slide-up {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
-@keyframes modal-slide-down {
-  from {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-50%) translateY(1rem);
-  }
 }

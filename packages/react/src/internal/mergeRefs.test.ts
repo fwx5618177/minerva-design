@@ -15,6 +15,12 @@ describe("mergeRefs", () => {
     expect(callbackRef).toHaveBeenLastCalledWith(null);
   });
 
+  it("detaches without returning another cleanup", () => {
+    const callbackRef = vi.fn();
+    expect(mergeRefs(callbackRef)(null)).toBeUndefined();
+    expect(callbackRef).toHaveBeenCalledWith(null);
+  });
+
   it("runs React 19 callback-ref cleanups instead of calling with null", () => {
     const inner = vi.fn();
     const ref = vi.fn(() => inner);
